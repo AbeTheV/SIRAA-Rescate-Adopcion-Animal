@@ -1,0 +1,363 @@
+
+/* =========================================
+   SIRAA - ACTIVIDAD 6
+   Diseño adaptable de las páginas web
+   Reutiliza el UI Kit de la Actividad 5
+   ========================================= */
+
+/* 1. ESTRUCTURA GENERAL */
+
+body {
+    margin: 0;
+    min-width: 320px;
+    line-height: 1.6;
+}
+
+body > header {
+    background: var(--color-primary, #207E60);
+    color: #fff;
+    padding: 36px max(20px, calc((100% - 1100px) / 2));
+}
+
+body > header h1 {
+    color: #fff;
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+body > header p {
+    color: #fff;
+    margin: 8px 0;
+}
+
+/* 2. NAVEGACIÓN FLEXIBLE */
+
+body > nav {
+    background: #fff;
+    border-bottom: 1px solid #dce5e5;
+    padding: 16px 24px;
+}
+
+body > nav h2 {
+    font-size: 1rem;
+    margin: 0 0 10px;
+}
+
+body > nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+body > nav a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--color-primary, #207E60);
+    font-weight: 600;
+}
+
+body > nav a:hover,
+body > nav a:focus-visible {
+    background: #e1f2ec;
+    outline: 2px solid var(--color-primary, #207E60);
+    outline-offset: 2px;
+}
+
+/* 3. CONTENEDOR PRINCIPAL */
+
+body > main {
+    width: min(1100px, calc(100% - 40px));
+    margin: 30px auto;
+    display: grid;
+    gap: 24px;
+}
+
+main > section {
+    background: #fff;
+    border: 1px solid #dce5e5;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 5px 18px rgb(0 0 0 / 5%);
+    min-width: 0;
+}
+
+main > section h2 {
+    margin-top: 0;
+}
+
+main article {
+    min-width: 0;
+}
+
+
+/* 4. DASHBOARD - TARJETAS DE SERVICIOS */
+
+section[aria-labelledby="servicios"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+section[aria-labelledby="servicios"] > h2 {
+    grid-column: 1 / -1;
+}
+
+section[aria-labelledby="servicios"] > article {
+    padding: 22px;
+    background: #f6faf9;
+    border: 1px solid #dce5e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 5%);
+    min-width: 0;
+}
+
+section[aria-labelledby="servicios"] > article h3 {
+    margin-top: 0;
+}
+
+section[aria-labelledby="servicios"] a {
+    color: var(--color-primary, #207E60);
+    font-weight: 700;
+}
+
+
+/* 5. FORMULARIOS ADAPTABLES */
+
+form {
+    width: 100%;
+    max-width: 850px;
+}
+
+fieldset {
+    min-width: 0;
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #ccd9d9;
+    border-radius: 12px;
+}
+
+legend {
+    font-weight: 700;
+    padding: 0 8px;
+}
+
+form input:not([type="radio"]):not([type="checkbox"]),
+form select,
+form textarea {
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #aebfc3;
+    border-radius: 8px;
+    font: inherit;
+}
+
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+    outline: 3px solid #86c5ad;
+    outline-offset: 2px;
+}
+
+form textarea {
+    width: 100%;
+}
+
+/* 6. TABLAS RESPONSIVAS */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dce5e5;
+}
+
+table thead {
+    background: #e6f3ef;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f7faf9;
+}
+
+/* Permite desplazamiento horizontal solo en tablas
+   demasiado anchas para la pantalla. */
+@media (max-width: 767px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 7. PIE DE PÁGINA */
+
+body > footer {
+    padding: 24px 20px;
+    background: #e8f0ef;
+    text-align: center;
+}
+
+/* 8. TABLETAS */
+
+@media (max-width: 1023px) {
+    main > section[aria-labelledby="servicios"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+}
+
+/* 9. TELÉFONOS */
+
+@media (max-width: 767px) {
+    body > header {
+        padding: 28px 20px;
+    }
+
+    body > nav {
+        padding: 16px;
+    }
+
+    body > nav ul {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    body > nav a {
+        display: block;
+    }
+
+    body > main {
+        width: calc(100% - 24px);
+        margin: 16px auto;
+        gap: 16px;
+    }
+
+    main > section[aria-labelledby="servicios"] {
+    grid-template-columns: 1fr;
+}
+
+    #servicios {
+        grid-template-columns: 1fr;
+    }
+
+    form input:not([type="radio"]):not([type="checkbox"]),
+    form select,
+    form textarea {
+        width: 100%;
+    }
+
+    fieldset {
+        padding: 14px;
+    }
+}
+
+/* 10. ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* 11. MEJORAS DEL FORMULARIO DE RESCATE */
+
+form {
+    max-width: 100%;
+}
+
+form fieldset {
+    background: #f8fbfa;
+    margin-bottom: 24px;
+}
+
+form label {
+    font-weight: 600;
+}
+
+form input:not([type="radio"]):not([type="checkbox"]),
+form select,
+form textarea {
+    box-sizing: border-box;
+}
+
+form button,
+form input[type="submit"],
+form input[type="reset"] {
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    form fieldset {
+        padding: 14px;
+    }
+
+    form input:not([type="radio"]):not([type="checkbox"]),
+    form select,
+    form textarea {
+        max-width: 100%;
+    }
+}
+
+
+
+/* 12. TABLA DE RESCATES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+table caption {
+    padding: 14px;
+    font-weight: 700;
+    color: #243746;
+}
+
+table th {
+    background: #207e60;
+    color: white;
+    padding: 14px 12px;
+    text-align: left;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #dce5e5;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f1f7f5;
+}
+
+table tbody tr:hover {
+    background: #e2f2ec;
+}
+
+@media (max-width: 767px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+}
