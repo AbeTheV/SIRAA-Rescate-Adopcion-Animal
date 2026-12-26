@@ -1,0 +1,21 @@
+
+# Dependencias de Node.js
+node_modules/
+
+# Variables de entorno privadas
+.env
+.env.*
+
+# Permitir ejemplo de configuración
+!.env.example
+
+# Base de datos local SQLite
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.db-*
+data/*.sqlite-*
+data/*.sqlite3-*
+
+# Archivos temporales
+*.log
