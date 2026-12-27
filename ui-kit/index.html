@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca de componentes UI del Sistema SIRAA">
+    <title>SIRAA | Biblioteca de Componentes UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <p class="eyebrow">Sistema Integral de Rescate y Adopción Animal</p>
+            <h1>SIRAA UI Kit</h1>
+            <p>Biblioteca de componentes visuales reutilizables con CSS3 puro.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="section" aria-labelledby="colores">
+            <h2 id="colores">1. Paleta de colores</h2>
+            <p>Colores corporativos definidos mediante variables CSS.</p>
+
+            <div class="color-grid">
+                <article class="color-sample color-primary">
+                    <h3>Primario</h3>
+                    <p>#207E60</p>
+                </article>
+                <article class="color-sample color-secondary">
+                    <h3>Secundario</h3>
+                    <p>#3D719B</p>
+                </article>
+                <article class="color-sample color-success">
+                    <h3>Éxito</h3>
+                    <p>#21845B</p>
+                </article>
+                <article class="color-sample color-warning">
+                    <h3>Advertencia</h3>
+                    <p>#D99024</p>
+                </article>
+                <article class="color-sample color-danger">
+                    <h3>Peligro</h3>
+                    <p>#C54242</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="botones">
+            <h2 id="botones">2. Botones reutilizables</h2>
+            <p>Variantes con estados hover y focus visibles.</p>
+
+            <div class="component-panel">
+                <button class="btn btn-primary" type="button">
+                    Registrar rescate
+                </button>
+
+                <button class="btn btn-secondary" type="button">
+                    Consultar casos
+                </button>
+
+                <button class="btn btn-danger" type="button">
+                    Cancelar operación
+                </button>
+            </div>
+            <p class="helper-text">
+                Estos botones muestran estados visuales.
+                No ejecutan operaciones sobre datos.
+            </p>
+        </section>
+
+        <section class="section" aria-labelledby="formularios">
+            <h2 id="formularios">3. Campos de formulario</h2>
+            <p>Controles accesibles con etiquetas y estilos de foco.</p>
+
+            <form class="form-card" action="index.html" method="get">
+                <div class="form-group">
+                    <label for="animal">Nombre del animal</label>
+                    <input
+                        class="form-control"
+                        type="text"
+                        id="animal"
+                        name="animal"
+                        placeholder="Ej. Luna"
+                        minlength="2"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="especie">Especie</label>
+                    <select
+                        class="form-control"
+                        id="especie"
+                        name="especie"
+                        required
+                    >
+                        <option value="">Seleccione una especie</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="fauna">Fauna silvestre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación</label>
+                    <input
+                        class="form-control"
+                        type="text"
+                        id="ubicacion"
+                        name="ubicacion"
+                        placeholder="Ej. Manta - Tarqui"
+                        required
+                    >
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    Probar validación
+                </button>
+                <p class="helper-text">
+                    Formulario demostrativo. No almacena información.
+                    Utilice datos ficticios.
+                </p>
+            </form>
+        </section>
+
+        <section class="section" aria-labelledby="tarjetas">
+            <h2 id="tarjetas">4. Tarjetas de animales</h2>
+            <p>Componentes reutilizables con bordes y sombras.</p>
+
+            <div class="card-grid">
+                <article class="animal-card">
+                    <div class="card-content">
+                        <span class="badge badge-high">Urgencia alta</span>
+                        <h3>Luna</h3>
+                        <p><strong>Especie:</strong> Perro</p>
+                        <p><strong>Ubicación:</strong> Manta - Tarqui</p>
+                        <p><strong>Estado:</strong> En tratamiento</p>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <div class="card-content">
+                        <span class="badge badge-medium">Urgencia media</span>
+                        <h3>Michu</h3>
+                        <p><strong>Especie:</strong> Gato</p>
+                        <p><strong>Ubicación:</strong> Los Esteros</p>
+                        <p><strong>Estado:</strong> En observación</p>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <div class="card-content">
+                        <span class="badge badge-low">Urgencia baja</span>
+                        <h3>Max</h3>
+                        <p><strong>Especie:</strong> Perro</p>
+                        <p><strong>Ubicación:</strong> Barbasquillo</p>
+                        <p><strong>Estado:</strong> Evaluación para adopción</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="alertas">
+            <h2 id="alertas">5. Badges y estados</h2>
+
+            <div class="component-panel">
+                <span class="badge badge-high">Alta</span>
+                <span class="badge badge-medium">Media</span>
+                <span class="badge badge-low">Baja</span>
+                <span class="badge badge-info">En observación</span>
+                <span class="badge badge-success">Rescatado</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>SIRAA - Design System | Actividad 5 - Unidad 3</p>
+            <p>Universidad Técnica de Manabí - 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>
