@@ -1,0 +1,211 @@
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  background: #207e60;
+  color: white;
+  padding: 45px 0;
+}
+
+.site-header h1 {
+  font-size: 3rem;
+  margin: 0 0 15px;
+}
+
+.main-nav {
+  background: white;
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-links button {
+  background: #e3f3ec;
+  color: #176b51;
+  border: 1px solid #b8d9cc;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+.nav-links button:hover,
+.nav-links button:focus-visible {
+  background: #207e60;
+  color: white;
+}
+
+main.container {
+  padding: 30px 0;
+  min-height: 55vh;
+}
+
+.panel {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #e1e8e8;
+  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  background: #e8f0ef;
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    padding: 28px 0;
+  }
+
+  .site-header h1 {
+    font-size: 2rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+  }
+
+  .nav-links button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
+
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rescue-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  min-width: 650px;
+}
+
+.rescue-table th {
+  background: #207e60;
+  color: white;
+  text-align: left;
+  padding: 14px;
+}
+
+.rescue-table td {
+  padding: 13px;
+  border-bottom: 1px solid #dce6e3;
+}
+
+.rescue-table tbody tr:nth-child(even) {
+  background: #f0f7f4;
+}
+
+
+.rescue-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 650px;
+  margin-top: 20px;
+}
+
+.rescue-form label {
+  font-weight: 600;
+  color: #243746;
+}
+
+.rescue-form input,
+.rescue-form select,
+.rescue-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #bccdc8;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.rescue-form input:focus,
+.rescue-form select:focus,
+.rescue-form textarea:focus {
+  outline: 3px solid #a5d8c8;
+  border-color: #207e60;
+}
+
+.rescue-form button {
+  background: #207e60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rescue-form button:hover {
+  background: #17684e;
+}
+
+.rescue-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #17684e;
+  font-weight: 700;
+}
+
+.error-message {
+  color: #b42318;
+  font-weight: 700;
+}
+
+
+/* Acciones CRUD de los rescates */
+
+.acciones-rescate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acciones-rescate button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.acciones-rescate .btn-secondary {
+  background-color: #3d719b;
+  color: white;
+}
+
+.acciones-rescate .btn-danger {
+  background-color: #c54242;
+  color: white;
+}
+
+.acciones-rescate button:hover {
+  filter: brightness(0.9);
+}
+
+.acciones-rescate button:focus-visible {
+  outline: 3px solid #d99024;
+  outline-offset: 2px;
+}
