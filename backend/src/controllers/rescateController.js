@@ -13,6 +13,10 @@ function validarDatos(datos) {
     "estado"
   ];
 
+  if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+    return "Debe proporcionar los datos del rescate.";
+  }
+
   for (const campo of campos) {
     if (
       typeof datos[campo] !== "string" ||
@@ -26,11 +30,12 @@ function validarDatos(datos) {
     return "La urgencia debe ser Alta, Media o Baja.";
   }
 
+  const fecha = datos.fecha_hallazgo;
+
   if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(datos.fecha_hallazgo) ||
-    Number.isNaN(Date.parse(datos.fecha_hallazgo)) ||
-    new Date(datos.fecha_hallazgo).toISOString().slice(0, 10) !==
-      datos.fecha_hallazgo
+    !/^\d{4}-\d{2}-\d{2}$/.test(fecha) ||
+    Number.isNaN(Date.parse(fecha)) ||
+    new Date(fecha).toISOString().slice(0, 10) !== fecha
   ) {
     return "La fecha debe ser válida y tener formato AAAA-MM-DD.";
   }
@@ -38,22 +43,38 @@ function validarDatos(datos) {
   return null;
 }
 
+// Validar el identificador del rescate
+function validarId(id) {
+  return /^[1-9]\d*$/.test(String(id)) &&
+    Number.isSafeInteger(Number(id)) &&
+    Number(id) <= 2147483647;
+}
+
 // GET: consultar todos los rescates
-exports.obtenerTodos = (req, res) => {
+exports.obtenerTodos = async (req, res) => {
   try {
-    const rescates = Rescate.obtenerTodos();
-    res.status(200).json(rescates);
+    const rescates = await Rescate.obtenerTodos();
+
+    return res.status(200).json(rescates);
   } catch (error) {
-    res.status(500).json({
+    console.error("Error al consultar rescates:", error.message);
+
+    return res.status(500).json({
       mensaje: "Error al consultar rescates."
     });
   }
 };
 
-// GET: consultar rescate por ID
-exports.obtenerPorId = (req, res) => {
+// GET: consultar un rescate por ID
+exports.obtenerPorId = async (req, res) => {
   try {
-    const rescate = Rescate.obtenerPorId(req.params.id);
+    if (!validarId(req.params.id)) {
+      return res.status(400).json({
+        mensaje: "El ID del rescate no es válido."
+      });
+    }
+
+    const rescate = await Rescate.obtenerPorId(req.params.id);
 
     if (!rescate) {
       return res.status(404).json({
@@ -61,20 +82,22 @@ exports.obtenerPorId = (req, res) => {
       });
     }
 
-    res.status(200).json(rescate);
+    return res.status(200).json(rescate);
   } catch (error) {
-    res.status(500).json({
+    console.error("Error al consultar el rescate:", error.message);
+
+    return res.status(500).json({
       mensaje: "Error al consultar el rescate."
     });
   }
 };
 
-// POST: registrar rescate
-exports.crear = (req, res) => {
+// POST: registrar un nuevo rescate
+exports.crear = async (req, res) => {
   try {
     const datos = {
       ...req.body,
-      estado: req.body.estado || "Reportado"
+      estado: req.body?.estado || "Reportado"
     };
 
     const errorValidacion = validarDatos(datos);
@@ -85,22 +108,30 @@ exports.crear = (req, res) => {
       });
     }
 
-    const nuevoRescate = Rescate.crear(datos);
+    const nuevoRescate = await Rescate.crear(datos);
 
-    res.status(201).json({
+    return res.status(201).json({
       mensaje: "Rescate registrado correctamente.",
       rescate: nuevoRescate
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Error al registrar el rescate:", error.message);
+
+    return res.status(500).json({
       mensaje: "Error al registrar el rescate."
     });
   }
 };
 
-// PUT: actualizar rescate
-exports.actualizar = (req, res) => {
+// PUT: actualizar un rescate existente
+exports.actualizar = async (req, res) => {
   try {
+    if (!validarId(req.params.id)) {
+      return res.status(400).json({
+        mensaje: "El ID del rescate no es válido."
+      });
+    }
+
     const errorValidacion = validarDatos(req.body);
 
     if (errorValidacion) {
@@ -109,7 +140,7 @@ exports.actualizar = (req, res) => {
       });
     }
 
-    const rescate = Rescate.actualizar(
+    const rescate = await Rescate.actualizar(
       req.params.id,
       req.body
     );
@@ -120,21 +151,29 @@ exports.actualizar = (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       mensaje: "Rescate actualizado correctamente.",
       rescate
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Error al actualizar el rescate:", error.message);
+
+    return res.status(500).json({
       mensaje: "Error al actualizar el rescate."
     });
   }
 };
 
-// DELETE: eliminar rescate
-exports.eliminar = (req, res) => {
+// DELETE: eliminar un rescate
+exports.eliminar = async (req, res) => {
   try {
-    const eliminado = Rescate.eliminar(req.params.id);
+    if (!validarId(req.params.id)) {
+      return res.status(400).json({
+        mensaje: "El ID del rescate no es válido."
+      });
+    }
+
+    const eliminado = await Rescate.eliminar(req.params.id);
 
     if (!eliminado) {
       return res.status(404).json({
@@ -142,11 +181,13 @@ exports.eliminar = (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       mensaje: "Rescate eliminado correctamente."
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Error al eliminar el rescate:", error.message);
+
+    return res.status(500).json({
       mensaje: "Error al eliminar el rescate."
     });
   }
