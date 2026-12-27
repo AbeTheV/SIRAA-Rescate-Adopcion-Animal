@@ -15,6 +15,12 @@ function ListaRescates() {
   const [guardando, setGuardando] = useState(false);
   const [eliminandoId, setEliminandoId] = useState(null);
 
+  function normalizarFecha(fecha) {
+    return typeof fecha === 'string'
+      ? fecha.slice(0, 10)
+      : '';
+  }
+
   async function cargarDatos() {
     try {
       setCargando(true);
@@ -35,11 +41,16 @@ function ListaRescates() {
   function handleEditar(rescate) {
     setError('');
     setMensaje('');
-    setEditando({ ...rescate });
+
+    setEditando({
+      ...rescate,
+      fecha_hallazgo: normalizarFecha(rescate.fecha_hallazgo)
+    });
   }
 
   function handleCancelar() {
     setEditando(null);
+    setError('');
   }
 
   function handleCambio(evento) {
@@ -59,15 +70,16 @@ function ListaRescates() {
     try {
       setGuardando(true);
       setError('');
+      setMensaje('');
 
       await actualizarRescate(editando.id, {
-        nombre: editando.nombre,
+        nombre: editando.nombre.trim(),
         especie: editando.especie,
-        ubicacion: editando.ubicacion,
-        fecha_hallazgo: editando.fecha_hallazgo,
+        ubicacion: editando.ubicacion.trim(),
+        fecha_hallazgo: normalizarFecha(editando.fecha_hallazgo),
         urgencia: editando.urgencia,
         estado: editando.estado,
-        descripcion: editando.descripcion || ''
+        descripcion: (editando.descripcion || '').trim()
       });
 
       setEditando(null);
@@ -94,6 +106,10 @@ function ListaRescates() {
 
       await eliminarRescate(id);
 
+      if (editando?.id === id) {
+        setEditando(null);
+      }
+
       setMensaje('Rescate eliminado correctamente.');
       await cargarDatos();
     } catch (err) {
@@ -108,8 +124,18 @@ function ListaRescates() {
       <h2>Listado de rescates</h2>
       <p>Información registrada en la base de datos SIRAA.</p>
 
-      {mensaje && <p role="status">{mensaje}</p>}
-      {error && <p role="alert">{error}</p>}
+      {mensaje && (
+        <p className="mensaje-exito" role="status">
+          {mensaje}
+        </p>
+      )}
+
+      {error && (
+        <p className="mensaje-error" role="alert">
+          {error}
+        </p>
+      )}
+
       {cargando && <p>Cargando rescates...</p>}
 
       {!cargando && !error && rescates.length === 0 && (
@@ -130,6 +156,7 @@ function ListaRescates() {
                 <th>Acciones</th>
               </tr>
             </thead>
+
             <tbody>
               {rescates.map((rescate) => (
                 <tr key={rescate.id}>
@@ -139,21 +166,27 @@ function ListaRescates() {
                   <td>{rescate.ubicacion}</td>
                   <td>{rescate.urgencia}</td>
                   <td>{rescate.estado}</td>
+
                   <td>
                     <div className="acciones-rescate">
                       <button
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => handleEditar(rescate)}
-                        disabled={eliminandoId !== null}
+                        disabled={
+                          eliminandoId !== null || guardando
+                        }
                       >
                         Editar
                       </button>
+
                       <button
                         type="button"
                         className="btn btn-danger"
                         onClick={() => handleEliminar(rescate.id)}
-                        disabled={eliminandoId !== null}
+                        disabled={
+                          eliminandoId !== null || guardando
+                        }
                       >
                         {eliminandoId === rescate.id
                           ? 'Eliminando...'
@@ -169,88 +202,126 @@ function ListaRescates() {
       )}
 
       {editando && (
-        <form className="form-edicion" onSubmit={handleGuardar}>
+        <form
+          className="form-edicion"
+          onSubmit={handleGuardar}
+        >
           <h3>Editar rescate #{editando.id}</h3>
 
-          <label htmlFor="editar-nombre">Nombre del animal</label>
-          <input
-            id="editar-nombre"
-            name="nombre"
-            value={editando.nombre || ''}
-            onChange={handleCambio}
-            required
-          />
+          <div className="edicion-grid">
 
-          <label htmlFor="editar-especie">Especie</label>
-          <select
-            id="editar-especie"
-            name="especie"
-            value={editando.especie || ''}
-            onChange={handleCambio}
-            required
-          >
-            <option value="Perro">Perro</option>
-            <option value="Gato">Gato</option>
-            <option value="Ave">Ave</option>
-            <option value="Fauna silvestre">Fauna silvestre</option>
-            <option value="Otro">Otro</option>
-          </select>
+            <div className="campo-edicion">
+              <label htmlFor="editar-nombre">
+                Nombre del animal
+              </label>
+              <input
+                id="editar-nombre"
+                name="nombre"
+                value={editando.nombre || ''}
+                onChange={handleCambio}
+                required
+              />
+            </div>
 
-          <label htmlFor="editar-ubicacion">Ubicación</label>
-          <input
-            id="editar-ubicacion"
-            name="ubicacion"
-            value={editando.ubicacion || ''}
-            onChange={handleCambio}
-            required
-          />
+            <div className="campo-edicion">
+              <label htmlFor="editar-especie">Especie</label>
+              <select
+                id="editar-especie"
+                name="especie"
+                value={editando.especie || ''}
+                onChange={handleCambio}
+                required
+              >
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+                <option value="Ave">Ave</option>
+                <option value="Fauna silvestre">
+                  Fauna silvestre
+                </option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
 
-          <label htmlFor="editar-fecha">Fecha del hallazgo</label>
-          <input
-            id="editar-fecha"
-            type="date"
-            name="fecha_hallazgo"
-            value={editando.fecha_hallazgo?.slice(0, 10) || ''}
-            onChange={handleCambio}
-            required
-          />
+            <div className="campo-edicion">
+              <label htmlFor="editar-ubicacion">
+                Ubicación
+              </label>
+              <input
+                id="editar-ubicacion"
+                name="ubicacion"
+                value={editando.ubicacion || ''}
+                onChange={handleCambio}
+                required
+              />
+            </div>
 
-          <label htmlFor="editar-urgencia">Urgencia</label>
-          <select
-            id="editar-urgencia"
-            name="urgencia"
-            value={editando.urgencia || 'Media'}
-            onChange={handleCambio}
-          >
-            <option value="Alta">Alta</option>
-            <option value="Media">Media</option>
-            <option value="Baja">Baja</option>
-          </select>
+            <div className="campo-edicion">
+              <label htmlFor="editar-fecha">
+                Fecha del hallazgo
+              </label>
+              <input
+                id="editar-fecha"
+                type="date"
+                name="fecha_hallazgo"
+                value={editando.fecha_hallazgo || ''}
+                onChange={handleCambio}
+                required
+              />
+            </div>
 
-          <label htmlFor="editar-estado">Estado</label>
-          <select
-            id="editar-estado"
-            name="estado"
-            value={editando.estado || 'Rescatado'}
-            onChange={handleCambio}
-          >
-            <option value="Rescatado">Rescatado</option>
-            <option value="En observación">En observación</option>
-            <option value="En tratamiento">En tratamiento</option>
-            <option value="En evaluación para adopción">
-              En evaluación para adopción
-            </option>
-            <option value="Adoptado">Adoptado</option>
-          </select>
+            <div className="campo-edicion">
+              <label htmlFor="editar-urgencia">
+                Urgencia
+              </label>
+              <select
+                id="editar-urgencia"
+                name="urgencia"
+                value={editando.urgencia || 'Media'}
+                onChange={handleCambio}
+              >
+                <option value="Alta">Alta</option>
+                <option value="Media">Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
 
-          <label htmlFor="editar-descripcion">Descripción</label>
-          <textarea
-            id="editar-descripcion"
-            name="descripcion"
-            value={editando.descripcion || ''}
-            onChange={handleCambio}
-            rows="3"
-          />
+            <div className="campo-edicion">
+              <label htmlFor="editar-estado">Estado</label>
+              <select
+                id="editar-estado"
+                name="estado"
+                value={editando.estado || 'Rescatado'}
+                onChange={handleCambio}
+              >
+                <option value="Rescatado">Rescatado</option>
+                <option value="En observación">
+                  En observación
+                </option>
+                <option value="En tratamiento">
+                  En tratamiento
+                </option>
+                <option value="En evaluación para adopción">
+                  En evaluación para adopción
+                </option>
+                <option value="Adoptado">Adoptado</option>
+              </select>
+            </div>
+
+            <div className="campo-edicion campo-completo">
+              <label htmlFor="editar-descripcion">
+                Descripción
+              </label>
+              <textarea
+                id="editar-descripcion"
+                name="descripcion"
+                value={editando.descripcion || ''}
+                onChange={handleCambio}
+                rows="4"
+                required
+              />
+            </div>
+
+          </div>
 
           <div className="acciones-rescate">
             <button
