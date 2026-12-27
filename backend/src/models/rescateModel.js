@@ -1,23 +1,28 @@
 
-const db = require("../config/database");
+const { pool } = require('../config/database');
 
-// Obtener todos los rescates
-function obtenerTodos() {
-  return db.prepare(
-    "SELECT * FROM rescates ORDER BY id DESC"
-  ).all();
+// GET: Obtener todos los rescates
+async function obtenerTodos() {
+  const resultado = await pool.query(
+    'SELECT * FROM rescates ORDER BY id DESC'
+  );
+
+  return resultado.rows;
 }
 
-// Obtener un rescate por ID
-function obtenerPorId(id) {
-  return db.prepare(
-    "SELECT * FROM rescates WHERE id = ?"
-  ).get(id);
+// GET: Obtener un rescate por ID
+async function obtenerPorId(id) {
+  const resultado = await pool.query(
+    'SELECT * FROM rescates WHERE id = $1',
+    [id]
+  );
+
+  return resultado.rows[0] || null;
 }
 
-// Crear un nuevo rescate
-function crear(datos) {
-  const consulta = db.prepare(`
+// POST: Crear un nuevo rescate
+async function crear(datos) {
+  const consulta = `
     INSERT INTO rescates (
       nombre,
       especie,
@@ -26,63 +31,65 @@ function crear(datos) {
       urgencia,
       descripcion,
       estado
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)
-  `);
+    )
+    VALUES ($1, $2, $3, $4, $5, $6, $7)
+    RETURNING *
+  `;
 
-  const resultado = consulta.run(
+  const valores = [
     datos.nombre,
     datos.especie,
     datos.ubicacion,
     datos.fecha_hallazgo,
     datos.urgencia,
-    datos.descripcion,
-    datos.estado || "Reportado"
-  );
+    datos.descripcion || '',
+    datos.estado || 'Reportado'
+  ];
 
-  return obtenerPorId(resultado.lastInsertRowid);
+  const resultado = await pool.query(consulta, valores);
+
+  return resultado.rows[0];
 }
 
-// Actualizar un rescate existente
-function actualizar(id, datos) {
-  const consulta = db.prepare(`
+// PUT: Actualizar un rescate existente
+async function actualizar(id, datos) {
+  const consulta = `
     UPDATE rescates
-    SET nombre = ?,
-        especie = ?,
-        ubicacion = ?,
-        fecha_hallazgo = ?,
-        urgencia = ?,
-        descripcion = ?,
-        estado = ?
-    WHERE id = ?
-  `);
+    SET nombre = $1,
+        especie = $2,
+        ubicacion = $3,
+        fecha_hallazgo = $4,
+        urgencia = $5,
+        descripcion = $6,
+        estado = $7
+    WHERE id = $8
+    RETURNING *
+  `;
 
-  const resultado = consulta.run(
+  const valores = [
     datos.nombre,
     datos.especie,
     datos.ubicacion,
     datos.fecha_hallazgo,
     datos.urgencia,
-    datos.descripcion,
+    datos.descripcion || '',
     datos.estado,
     id
-  );
+  ];
 
-  if (resultado.changes === 0) {
-    return null;
-  }
+  const resultado = await pool.query(consulta, valores);
 
-  return obtenerPorId(id);
+  return resultado.rows[0] || null;
 }
 
-// Eliminar un rescate
-function eliminar(id) {
-  const consulta = db.prepare(
-    "DELETE FROM rescates WHERE id = ?"
+// DELETE: Eliminar un rescate
+async function eliminar(id) {
+  const resultado = await pool.query(
+    'DELETE FROM rescates WHERE id = $1',
+    [id]
   );
 
-  const resultado = consulta.run(id);
-
-  return resultado.changes > 0;
+  return resultado.rowCount > 0;
 }
 
 // Exportar funciones
